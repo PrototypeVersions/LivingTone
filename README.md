@@ -1,0 +1,33 @@
+# LivingTone
+An instrument for musical discovery. A standalone static website for Blooper and MOOD MkI; Fender and Yamaha integration planned.
+
+## Publish and open
+In repository Settings → Pages, select Deploy from a branch, main, / (root), Save. Expected URL: https://prototypeversions.github.io/LivingTone/. Alternatively serve the folder on localhost. Chrome or Edge recommended. No backend, paid subscription or API key.
+
+## Start now
+Demo mode requires no equipment. Explore five built-in sessions, virtual knobs, chords, a timeline, JSON import/export and related variations. Demo mode displays intended controls and timing, not simulated audio.
+
+To test Blooper: guitar → Blooper → Yamaha, clean tone, low volume. Power the pedal normally; connect the USB-C to Micro-B data cable, close BLIP and other MIDI software, discover MIDI outputs. Select the correct output and channel, arm only Blooper, and use the CC14 low-volume test with a disposable active loop in playback. Factory TRS MIDI channel is 2. USB MIDI performance CC support on actual firmware is not yet verified; if it fails, disarm and use the forthcoming ring-active MIDIbox and CME interface. Seeing the USB device is not proof that performance commands work.
+
+Apply starting settings before starting automation. Keep the tab visible and Mac awake. Stop automation leaves last controls and audio intact; use Blooper Stop to stop audio. No physical knob readback. Start with DIP switches off and save/load toggle centered.
+
+## Creative direction
+The owner explicitly permits replacing and erasing Blooper recordings to enable creative sessions. Support active-loop transport (record/play/overdub/stop/undo/redo/erase), saved-loop recall, evolving parameter timelines, hands-off and guided capture experiments. A visible permission switch enables active-loop replacement in imported or built-in sequences. Do not erase merely by importing. Saved-slot writing currently remains manual (hold right stomp and issue PC per manual); do not pretend it is implemented. Some commands and timing are untested and the UI cannot know actual pedal state. Repeating a capture session can erase the preceding performance, including if nobody is playing: for indefinitely unattended playback choose a non-capture session.
+
+## Hardware notes
+Use separate channels on shared MIDI output. MOOD UI channel 3 is a proposed assignment, not a factory default. Configure the actual pedal later. MOOD MkI has no MIDI clock sync. DIP switch guidance remains manual. Fender and Yamaha are not controlled by this version. Plan separate instrument-level Fender FX loops for both mono pedals, stereo output to Yamaha AUX at low volume; alternatively use Fender headphones. MIDI and audio wiring are separate.
+
+## Next steps / AI handoff
+- Validate direct USB CC14, knob controls, transport and phase timing on disposable loops. Add browser automated tests and device-state calibration.
+- Test MOOD MkI via CME/MIDIbox, add bypass and captured-fragment control after confirming official MIDI map. Expand into two-pedal generative sequences, parameter modulation shapes, bounded randomization, and a session builder.
+- Add flexible timeline editing, manual override, recording cues, variable phase lengths, persistent favorites, and richer neck illustrations. Distinguish playback-only sequences from intentional recapture.
+- Inspect existing Claude Fender and Yamaha ZIP archives when available; validate file generation and import rather than guessing formats. Add Fender MIDI recall, external effect routing presets, Yamaha alternative amp presets, audio capture and reactive control.
+- Refactor standalone index.html into modules and tests. No claims of hardware-tested sounds until auditioned. See FORMAT.md for interoperable AI presets.
+
+## Sources
+Blooper official MIDI chart: https://blooper.chasebliss.com/midi/docs/midi-manual.pdf
+Blooper product/support: https://www.chasebliss.com/blooper
+BLIP: https://blip.chasebliss.com/
+MOOD original: https://www.chasebliss.com/mood
+MOOD map cross-check: https://midi.guide/d/chase-bliss/mood/
+Web MIDI: https://developer.mozilla.org/en-US/docs/Web/API/Web_MIDI_API
