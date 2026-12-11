@@ -5,7 +5,7 @@ An instrument for musical discovery. A standalone static website for Blooper and
 In repository Settings → Pages, select Deploy from a branch, main, / (root), Save. Expected URL: https://prototypeversions.github.io/LivingTone/. Alternatively serve the folder on localhost. Chrome or Edge recommended. No backend, paid subscription or API key.
 
 ## Start now
-Demo mode requires no equipment. Explore five built-in sessions, virtual knobs, chords, a timeline, JSON import/export and related variations. Demo mode displays intended controls and timing, not simulated audio.
+Demo mode requires no equipment. Explore eight built-in sessions, virtual knobs, chords, a timeline, JSON import/export and related variations. Demo mode displays intended controls and timing, not simulated audio.
 
 To test Blooper: guitar → Blooper → Yamaha, clean tone, low volume. Power the pedal normally; connect the USB-C to Micro-B data cable, close BLIP and other MIDI software, discover MIDI outputs. Select the correct output and channel, arm only Blooper, and use the CC14 low-volume test with a disposable active loop in playback. Factory TRS MIDI channel is 2. USB MIDI performance CC support on actual firmware is not yet verified; if it fails, disarm and use the forthcoming ring-active MIDIbox and CME interface. Seeing the USB device is not proof that performance commands work.
 
@@ -19,7 +19,7 @@ Use separate channels on shared MIDI output. MOOD UI channel 3 is a proposed ass
 
 ## Next steps / AI handoff
 - Validate direct USB CC14, knob controls, transport and phase timing on disposable loops. Add browser automated tests and device-state calibration.
-- Test MOOD MkI via CME/MIDIbox, add bypass and captured-fragment control after confirming official MIDI map. Expand into two-pedal generative sequences, parameter modulation shapes, bounded randomization, and a session builder.
+- Test MOOD MkI via CME/MIDIbox, validate the newly implemented channel bypass and captured-fragment control against actual hardware. Expand into two-pedal generative sequences, parameter modulation shapes, bounded randomization, and a session builder.
 - Add flexible timeline editing, manual override, recording cues, variable phase lengths, persistent favorites, and richer neck illustrations. Distinguish playback-only sequences from intentional recapture.
 - Inspect existing Claude Fender and Yamaha ZIP archives when available; validate file generation and import rather than guessing formats. Add Fender MIDI recall, external effect routing presets, Yamaha alternative amp presets, audio capture and reactive control.
 - Refactor standalone index.html into modules and tests. No claims of hardware-tested sounds until auditioned. See FORMAT.md for interoperable AI presets.
@@ -31,3 +31,8 @@ BLIP: https://blip.chasebliss.com/
 MOOD original: https://www.chasebliss.com/mood
 MOOD map cross-check: https://midi.guide/d/chase-bliss/mood/
 Web MIDI: https://developer.mozilla.org/en-US/docs/Web/API/Web_MIDI_API
+
+## Independent motion / v0.2
+The Living Planet session contains four independently timed tracks. Each is evaluated using elapsed session time (not phase time); the phase timeline can repeat without resetting these tracks. Shapes: sine, triangle, smooth seeded wander and stepped seeded variation. Tracks override timeline values for the same parameter. Editing motion, adding a new track, or generating an ecosystem stops automation until explicitly restarted. Use playback-only sessions for unattended listening. Save favorite session definitions in local browser storage, and export JSON to back them up. No audio is saved by the website.
+MOOD MkI channel commands use documented CC103 values 0, 45, 85 and 127. Both original Chase Bliss pedals default to MIDI channel 2: physically isolate the MOOD when assigning channel 3 via power-on footswitch procedure and a PC on channel 3; avoid inadvertently reconfiguring the Blooper. The original MOOD MIDI chart is https://www.chasebliss.com/s/MOOD_MIDI-Manual_Pedal_Chase-Bliss.pdf .
+Tests: run node --test tests/motion.test.cjs (Node 18+). The inline app was also checked in a simulated DOM, not a real browser or physical hardware. Fender and Yamaha preset integration remains unimplemented.
