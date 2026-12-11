@@ -25,3 +25,14 @@ Optional phase field "actions": array of at most three named Blooper transport c
 Limits: JSON <=256 KiB; title 1–100 chars, description <=2000, manual <=3000; steps 1–30 of <=1000 chars; chords 0–12, each name <=32 chars and six integer frets from -1 (mute) to 24 in low E to high E order; phases 0–50 with name <=100 chars and integer duration 2–600 seconds. Empty phases means no automation. Use text for manual controls, musical instructions and hardware assumptions. All sounds are proposals until auditioned.
 
 Fender and Yamaha file integration is planned, not supported in v1. No arbitrary scripts or MIDI payloads.
+
+## Optional independent modulation (compatible v1 extension)
+Add a top-level tracks array to create autonomous modulation. Example:
+```json
+"tracks":[
+ {"device":"blooper","parameter":"layers","min":30,"max":127,"period":87,"shape":"wander","seed":24},
+ {"device":"blooper","parameter":"stability","min":0,"max":28,"period":131,"shape":"sine","offset":0.25},
+ {"device":"mood","parameter":"mix","min":12,"max":55,"period":173,"shape":"sine"}
+]
+```
+Up to 12 tracks, unique device/parameter pairs. Period is 5–1800 seconds. Shape is sine, triangle, wander (smooth seeded), or step (held seeded values). Offset is optional, -1 to 1 in cycles, seed is optional signed 32-bit integer except -2147483648. Bounds are inclusive integers. Blooper layers/modA/modB 0–127, stability 0–60; MOOD time/length/modifyLoop 0–127, mix/modifyWet 0–80. A track overrides a phase's target for the same parameter. At least one phase must exist to start; for entirely independent motion use a repeating 300-second phase with devices {"blooper":{}} and no actions. Tracks retain elapsed time across repeated phases. Prefer non-capture sessions. Actual audible results depend on recorded material, channel state and hardware.
